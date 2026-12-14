@@ -19,7 +19,7 @@ import { useGetStoresQuery } from '../../api/storesApi';
 import { useGetPaymentMethodsQuery } from '../../api/paymentMethodsApi';
 import { useStoreContext } from '../../hooks/usePermissions';
 import { useListParams } from '../../hooks/useListParams';
-import { formatCurrencyExact, formatDate } from '../../utils/cn';
+import { formatCurrencyExact, formatDate, todayInAppTimezone, toDateInputValue } from '../../utils/cn';
 import { clearZeroOnFocus, parseNumericInput, type NumericField } from '../../utils/numberInput';
 import { Pagination } from '../../components/common/Pagination';
 import { DeleteAction, EditAction, TableActions, ViewAction } from '../../components/common/TableActions';
@@ -29,9 +29,9 @@ import type { ExportColumn } from '../../utils/export';
 
 type PaymentLine = { method: string; amount: NumericField };
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => todayInAppTimezone();
 
-const toDateInput = (value?: string) => (value ? String(value).slice(0, 10) : today());
+const toDateInput = (value?: string) => (value ? toDateInputValue(value) : today());
 
 const emptyPaymentLine = (): PaymentLine => ({ method: '', amount: 0 });
 

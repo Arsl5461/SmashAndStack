@@ -1,13 +1,13 @@
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { format } from 'date-fns';
 import type { DashboardOverview } from '../../types';
-import { formatCurrencyExact } from '../../utils/cn';
+import { APP_TIMEZONE, formatCurrencyExact } from '../../utils/cn';
 
 function formatAxisDate(value: string, groupBy?: string) {
   const date = new Date(value);
-  if (groupBy === 'month' || groupBy === 'year') return format(date, 'MMM yyyy');
-  if (groupBy === 'week') return format(date, 'MMM d');
-  return format(date, 'MMM d');
+  if (groupBy === 'month' || groupBy === 'year') {
+    return date.toLocaleDateString('en-US', { timeZone: APP_TIMEZONE, month: 'short', year: 'numeric' });
+  }
+  return date.toLocaleDateString('en-US', { timeZone: APP_TIMEZONE, month: 'short', day: 'numeric' });
 }
 
 function formatAxisMoney(value: number) {

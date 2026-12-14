@@ -18,7 +18,7 @@ import { useGetPaymentMethodsQuery } from '../../api/paymentMethodsApi';
 import { useGetSaleCategoriesQuery } from '../../api/saleCategoriesApi';
 import { useStoreContext } from '../../hooks/usePermissions';
 import { useListParams } from '../../hooks/useListParams';
-import { formatCurrencyExact, formatDate } from '../../utils/cn';
+import { formatCurrencyExact, formatDate, todayInAppTimezone, toDateInputValue } from '../../utils/cn';
 import { clearZeroOnFocus, parseNumericInput, type NumericField } from '../../utils/numberInput';
 import { Pagination } from '../../components/common/Pagination';
 import { DeleteAction, EditAction, TableActions, ViewAction } from '../../components/common/TableActions';
@@ -26,8 +26,8 @@ import { ListingToolbar } from '../../components/common/ListingToolbar';
 import { useRowSelection } from '../../hooks/useRowSelection';
 import type { ExportColumn } from '../../utils/export';
 
-const today = () => new Date().toISOString().slice(0, 10);
-const toDateInput = (value?: string) => (value ? String(value).slice(0, 10) : today());
+const today = () => todayInAppTimezone();
+const toDateInput = (value?: string) => (value ? toDateInputValue(value) : today());
 
 const emptyForm: {
   storeId: string;

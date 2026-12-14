@@ -30,6 +30,7 @@ function periodGroup(dateField, groupBy) {
     $dateTrunc: {
       date: `$${dateField}`,
       unit: dateTruncUnit(groupBy),
+      timezone: process.env.TZ || 'America/New_York',
     },
   };
 }

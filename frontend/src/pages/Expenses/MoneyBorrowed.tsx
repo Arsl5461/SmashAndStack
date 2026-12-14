@@ -14,7 +14,7 @@ import { DeleteAction, EditAction, TableActions } from '../../components/common/
 import { useStoreContext } from '../../hooks/usePermissions';
 import { useListParams } from '../../hooks/useListParams';
 import { useRowSelection } from '../../hooks/useRowSelection';
-import { formatCurrencyExact, formatDate } from '../../utils/cn';
+import { formatCurrencyExact, formatDate, todayInAppTimezone, toDateInputValue } from '../../utils/cn';
 import { clearZeroOnFocus, parseNumericInput, type NumericField } from '../../utils/numberInput';
 import {
   useBulkDeleteMoneyBorrowedMutation,
@@ -25,7 +25,7 @@ import {
 } from '../../api/moneyBorrowedApi';
 import type { ExportColumn } from '../../utils/export';
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => todayInAppTimezone();
 
 const emptyForm: {
   storeId: string;
@@ -179,7 +179,7 @@ export default function MoneyBorrowed() {
                                 borrowedFrom: row.borrowedFrom || '',
                                 amount: row.amount,
                                 borrowedDate: row.borrowedDate
-                                  ? new Date(row.borrowedDate).toISOString().slice(0, 10)
+                                  ? toDateInputValue(row.borrowedDate)
                                   : today(),
                                 note: row.note || '',
                               });

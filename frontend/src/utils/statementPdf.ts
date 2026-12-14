@@ -1,5 +1,5 @@
 import { toast } from 'sonner';
-import { formatCurrencyExact } from './cn';
+import { APP_TIMEZONE, formatCurrencyExact, toDateInputValue } from './cn';
 
 export type StatementCategory = {
   name: string;
@@ -61,15 +61,13 @@ function pct(value: number) {
 
 function statementDate(value?: string | Date) {
   if (!value) return '—';
-  const date = new Date(value);
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${month}/${day}/${date.getFullYear()}`;
+  const [year, month, day] = toDateInputValue(value).split('-');
+  return `${month}/${day}/${year}`;
 }
 
 function longDate(value?: string | Date) {
   if (!value) return '';
-  return new Date(value).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  return new Date(value).toLocaleDateString('en-US', { timeZone: APP_TIMEZONE, month: 'long', day: 'numeric', year: 'numeric' });
 }
 
 function tableRows(rows: Array<Array<string | number>>, options?: { total?: boolean }) {

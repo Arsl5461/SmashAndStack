@@ -1,6 +1,10 @@
 const path = require('path');
 require('dotenv').config({ path: path.resolve(process.cwd(), '.env') });
 
+// All business dates (sales, expenses, reports) use US time, wherever the server runs.
+const appTimezone = process.env.APP_TIMEZONE || 'America/New_York';
+process.env.TZ = appTimezone;
+
 const required = ['MONGO_URI', 'JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET'];
 
 required.forEach((key) => {
@@ -14,6 +18,7 @@ const env = Object.freeze({
   isProduction: process.env.NODE_ENV === 'production',
   port: Number(process.env.PORT) || 5001,
   appName: process.env.APP_NAME || 'Smash & Stack API',
+  timezone: appTimezone,
   appUrl: process.env.APP_URL || 'http://localhost:5001',
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5174',
   mongoUri: process.env.MONGO_URI,
